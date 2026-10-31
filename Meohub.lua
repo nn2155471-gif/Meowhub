@@ -11,7 +11,6 @@ BT.Active,BT.Draggable=true,true;
 local BL=Instance.new("TextLabel",BT);
 BL.Size,BL.BackgroundTransparency,BL.Text,BL.TextColor3,BL.TextSize,BL.Font=UDim2.new(1,0,1,0),true,"M",Color3.fromRGB(255,40,90),22,Enum.Font.GothamBold;
 
--- Đã tăng chiều cao của Frame từ 340 lên 420 để chứa vừa vặn các nút bấm
 local MF=Instance.new("Frame",SG);
 MF.Size,MF.Position,MF.BackgroundColor3,MF.Active,MF.Draggable=UDim2.new(0,260,0,420),UDim2.new(0.05,0,0.2,0),Color3.fromRGB(12,12,16),true,true;
 MF.BorderSizePixel=0;MF.Visible=false;
@@ -30,27 +29,24 @@ end);
 BT.MouseButton1Click:Connect(function() MF.Visible=not MF.Visible end);
 
 local T=Instance.new("TextLabel",MF);
-T.Size,T.BackgroundColor3,T.Text,T.TextColor3,T.TextSize,T.Font,T.TextXAlignment=UDim2.new(1,0,0,35),Color3.fromRGB(20,20,26),"  🐱 MEOW HUB v2 (ULTIMATE)",Color3.fromRGB(0,255,150),15,Enum.Font.GothamBold,Enum.TextXAlignment.Left;
+T.Size,T.BackgroundColor3,T.Text,T.TextColor3,T.TextSize,T.Font,T.TextXAlignment=UDim2.new(1,0,0,35),Color3.fromRGB(20,20,26),"  🐱 MEOW HUB v2 (STEALTH)",Color3.fromRGB(0,255,150),15,Enum.Font.GothamBold,Enum.TextXAlignment.Left;
 T.Position=UDim2.new(0,0,0,0);
 local TC=Instance.new("UICorner",T);TC.CornerRadius=UDim.new(0,10);
 
 local ST=Instance.new("TextLabel",MF);
 ST.Size,ST.Position,ST.BackgroundTransparency,ST.Text,ST.TextColor3,ST.TextSize,ST.Font,ST.TextXAlignment=UDim2.new(1,-20,0,25),UDim2.new(0,10,0,42),true,"🎯 Đang chọn: Chưa chọn",Color3.fromRGB(255,215,0),12,Enum.Font.Gotham,Enum.TextXAlignment.Left;
 
--- Giảm chiều cao ScrollingFrame một chút để nhường chỗ cho các nút phía dưới
 local SL=Instance.new("ScrollingFrame",MF);
 SL.Size,SL.Position,SL.BackgroundColor3,SL.BorderSizePixel,SL.CanvasSize,SL.ScrollBarThickness=UDim2.new(1,-20,0,180),UDim2.new(0,10,0,72),Color3.fromRGB(18,18,24),0,UDim2.new(0,0,0,0),4;
 local SLC=Instance.new("UICorner",SL);SLC.CornerRadius=UDim.new(0,6);
 local UIL=Instance.new("UIListLayout",SL);UIL.SortOrder,UIL.Padding=Enum.SortOrder.LayoutOrder,UDim.new(0,4);
 
--- Nút Trạng Thái Bám Theo (Lock Target) nằm ngay dưới danh sách
 local TB=Instance.new("TextButton",MF);
 TB.Size,TB.Position,TB.Text,TB.TextColor3,TB.TextSize,TB.Font,TB.BackgroundColor3,TB.BorderSizePixel=UDim2.new(1,-20,0,38),UDim2.new(0,10,1,-96),"⚡ BÁM THEO: TẮT",Color3.fromRGB(255,255,255),12,Enum.Font.GothamBold,Color3.fromRGB(220,40,40),0;
 local TBC=Instance.new("UICorner",TB);TBC.CornerRadius=UDim.new(0,8);
 
--- Nút Trạng Thái Tàng Hình nằm ở đáy bảng
 local IVB=Instance.new("TextButton",MF);
-IVB.Size,IVB.Position,IVB.Text,IVB.TextColor3,IVB.TextSize,IVB.Font,IVB.BackgroundColor3,IVB.BorderSizePixel=UDim2.new(1,-20,0,38),UDim2.new(0,10,1,-50),"👻 TÀNG HÌNH: TẮT",Color3.fromRGB(255,255,255),12,Enum.Font.GothamBold,Color3.fromRGB(220,40,40),0;
+IVB.Size,IVB.Position,IVB.Text,IVB.TextColor3,IVB.TextSize,IVB.Font,IVB.BackgroundColor3,IVB.BorderSizePixel=UDim2.new(1,-20,0,38),UDim2.new(0,10,1,-50),"👻 TÀNG HÌNH (GHOST): TẮT",Color3.fromRGB(255,255,255),12,Enum.Font.GothamBold,Color3.fromRGB(220,40,40),0;
 local IVBC=Instance.new("UICorner",IVB);IVBC.CornerRadius=UDim.new(0,8);
 
 local selP,isF,isInv,conn,invConn=nil,false,false,nil,nil;
@@ -86,7 +82,7 @@ P.PlayerRemoving:Connect(function(p)
 end);
 refList();
 
--- Xử lý Bám Theo
+-- Bám theo
 TB.MouseButton1Click:Connect(function()
     isF=not isF;
     if isF then 
@@ -124,14 +120,14 @@ TB.MouseButton1Click:Connect(function()
     end 
 end)
 
--- Xử lý Tàng Hình
+-- Tàng hình Ghost Mode (Ẩn tên, làm rỗng mesh quần áo/phụ kiện để người khác không thấy gì)
 IVB.MouseButton1Click:Connect(function()
     isInv = not isInv;
     local char = LP.Character;
     if not char then return; end;
     
     if isInv then
-        IVB.Text, IVB.BackgroundColor3 = "👻 TÀNG HÌNH: BẬT", Color3.fromRGB(40,200,80);
+        IVB.Text, IVB.BackgroundColor3 = "👻 TÀNG HÌNH (GHOST): BẬT", Color3.fromRGB(40,200,80);
         
         local humanoid = char:FindFirstChildOfClass("Humanoid");
         if humanoid then
@@ -146,18 +142,19 @@ IVB.MouseButton1Click:Connect(function()
                         obj.Transparency = 1;
                         obj.CanCollide = false;
                     else
-                        obj.Transparency = 0.6; -- Hiển thị mờ 60% cho chính bạn dễ nhìn
+                        -- Đặt bằng 0.5 để màn hình bạn vẫn nhìn thấy mờ mờ nhân vật của mình
+                        obj.Transparency = 0.5; 
                     end
                 elseif obj:IsA("Accessory") then
                     local handle = obj:FindFirstChild("Handle");
-                    if handle then handle.Transparency = 0.6; end;
-                elseif obj:IsA("Decal") then
-                    obj.Transparency = 0.6;
+                    if handle then handle.Transparency = 0.5; end;
+                elseif obj:IsA("Clothing") or obj:IsA("Shirt") or obj:IsA("Pants") then
+                    obj.Transparency = 0.5;
                 end
             end
         end)
     else
-        IVB.Text, IVB.BackgroundColor3 = "👻 TÀNG HÌNH: TẮT", Color3.fromRGB(220,40,40);
+        IVB.Text, IVB.BackgroundColor3 = "👻 TÀNG HÌNH (GHOST): TẮT", Color3.fromRGB(220,40,40);
         if invConn then invConn:Disconnect(); invConn = nil; end;
         
         local humanoid = char:FindFirstChildOfClass("Humanoid");
@@ -176,7 +173,7 @@ IVB.MouseButton1Click:Connect(function()
             elseif obj:IsA("Accessory") then
                 local handle = obj:FindFirstChild("Handle");
                 if handle then handle.Transparency = 0; end;
-            elseif obj:IsA("Decal") then
+            elseif obj:IsA("Clothing") or obj:IsA("Shirt") or obj:IsA("Pants") then
                 obj.Transparency = 0;
             end
         end
